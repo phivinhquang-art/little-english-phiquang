@@ -14,7 +14,8 @@ const Store = (() => {
     plays: data.plays || {},       // { topicId: { find: 3, match: 1, pop: 5 } }
     stars: data.stars || 0,        // tổng số sao bé đã nhận
     lessons: data.lessons || [],   // bài học đã xong, dạng 'en:2-1' / 'ko:2-1'
-    myWords: data.myWords || [],   // "Từ đang học" bố mẹ chọn trong Từ điển, dạng 'animals:Dog'
+    // "Từ đang học" bố mẹ chọn trong Từ điển, dạng 'animals:Dog' (chủ đề Diggers cũ đã gộp vào vehicles)
+    myWords: (data.myWords || []).map((k) => k.replace(/^construction:/, 'vehicles:')),
     settings: { ...DEFAULT_SETTINGS, ...(data.settings || {}) },
   };
 
@@ -57,6 +58,14 @@ const Store = (() => {
       save();
       return i < 0;
     },
+    /* Chọn / bỏ chọn một từ (dùng khi chọn nhiều từ bằng Shift) */
+    setMyWord(key, on) {
+      const i = data.myWords.indexOf(key);
+      if (on && i < 0) data.myWords.push(key);
+      if (!on && i >= 0) data.myWords.splice(i, 1);
+      save();
+    },
+    clearMyWords() { data.myWords = []; save(); },
     // Xoá tiến độ không xoá danh sách "Từ đang học" (đó là lựa chọn của bố mẹ, không phải tiến độ)
     resetProgress() { data.learned = {}; data.plays = {}; data.stars = 0; data.lessons = []; save(); },
   };

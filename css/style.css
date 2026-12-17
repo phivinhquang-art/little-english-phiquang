@@ -201,6 +201,16 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 4px s
   transition: transform .12s;
 }
 .counter { min-width: 84px; text-align: center; font-size: 24px; font-weight: 700; color: var(--muted); background: rgba(255, 255, 255, .9); border-radius: 99px; padding: 2px 12px; }
+/* Nút tự động chuyển thẻ: nằm dưới hai mũi tên */
+.learn .nav { flex-wrap: wrap; justify-content: center; max-width: 340px; row-gap: 12px; }
+.auto-btn {
+  min-height: 48px; padding: 0 18px; border-radius: 99px; font-size: 19px; font-weight: 700;
+  background: rgba(255, 255, 255, .92); color: var(--muted); box-shadow: 0 3px 0 rgba(59, 47, 92, .12);
+  transition: transform .12s, background .2s;
+}
+.auto-btn[aria-pressed="true"] { background: var(--cd); color: #fff; }
+/* Nút ▶ bị khoá khi đang tự chuyển */
+.navbtn.locked { opacity: .5; filter: grayscale(.7); cursor: not-allowed; }
 
 @media (orientation: landscape) and (max-height: 560px) {
   .learn { flex-direction: row; }
@@ -634,6 +644,10 @@ body.lang-vi .tip { font-family: var(--font-vi); }
 .chip { flex: none; min-height: 44px; padding: 0 14px; border-radius: 99px; background: #fff; box-shadow: 0 3px 0 rgba(59, 47, 92, .1); font-size: 17px; white-space: nowrap; }
 .chip.on { background: #6A5ACD; color: #fff; }
 .dict-count { font-size: 16px; color: var(--muted); }
+.dict-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.dict-hint { margin: 0; font-size: 15px; color: var(--muted); }
+/* Nút "Bỏ chọn hết" đang chờ bấm lần 2 */
+.btn.my-clear.armed { background: #E5484D; color: #fff; }
 .dict-group h3 { margin: 14px 4px 8px; font-size: 22px; }
 .dict-rows { display: grid; gap: 8px; }
 .dict-row { display: grid; grid-template-columns: 64px 1fr 1fr 1fr auto; align-items: center; gap: 10px; background: var(--card); border-radius: 18px; padding: 8px 12px; box-shadow: 0 3px 0 rgba(59, 47, 92, .08); }

@@ -45,7 +45,7 @@ function coloringPictures() {
   const words = { excavator: 'Excavator', bulldozer: 'Bulldozer', dumptruck: 'Dump truck', mixer: 'Concrete truck',
     roller: 'Roller', crane: 'Crane', forklift: 'Forklift' };
   const find = (topicId, w) => TOPICS.find((t) => t.id === topicId).items.find((it) => it.word === w);
-  return Object.keys(ART).filter((k) => words[k]).map((k) => [k, ART[k], find('construction', words[k])])
+  return Object.keys(ART).filter((k) => words[k]).map((k) => [k, ART[k], find('vehicles', words[k])])
     .concat([
       ['house', COLOR_ART.house, find('places', 'Home')],
       ['fish', COLOR_ART.fish, find('animals', 'Fish')],

@@ -24,6 +24,8 @@
       funZone: 'Fun Zone', songs: 'Songs', stories: 'Stories', trace: 'Trace',
       wotd: 'Word of the Day', learnIt: 'Learn it',
       starsCount: 'stars',
+      autoNext: 'Auto 3s',
+      myClear: '🗑️ Remove all', myClearSure: 'Tap again to remove all', myShiftHint: 'Tip: tap “+ Learn” on one word, then hold Shift and tap another word to select every word in between.',
       myWords: 'My Words', myAdd: '+ Learn', myOn: '✓ Learning',
       myEmpty: 'No words yet. Open the Picture Dictionary and tap “+ Learn” next to the words your child is learning.',
       myFew: 'Choose at least 3 words to unlock the games.', myOpenDict: '📕 Choose words',
@@ -59,6 +61,8 @@
       funZone: 'Góc vui chơi', songs: 'Bài vè', stories: 'Truyện', trace: 'Tô chữ',
       wotd: 'Từ của ngày', learnIt: 'Học ngay',
       starsCount: 'sao',
+      autoNext: 'Tự chuyển 3s',
+      myClear: '🗑️ Bỏ chọn hết', myClearSure: 'Bấm lần nữa để bỏ hết', myShiftHint: 'Mẹo: bấm “+ Học” ở một từ, rồi giữ phím Shift và bấm một từ khác để chọn hết các từ ở giữa.',
       myWords: 'Từ đang học', myAdd: '+ Học', myOn: '✓ Đang học',
       myEmpty: 'Chưa có từ nào. Mở Từ điển hình ảnh và bấm “+ Học” ở những từ bé đang học.',
       myFew: 'Chọn ít nhất 3 từ để mở các trò chơi.', myOpenDict: '📕 Chọn từ',
@@ -119,7 +123,8 @@
   function myWordsTopic() {
     const items = Store.myWords.map((key) => {
       const k = key.indexOf(':');
-      const src = key.slice(0, k);
+      // Chủ đề "Diggers" (construction) đã gộp vào Xe cộ (vehicles)
+      const src = key.slice(0, k) === 'construction' ? 'vehicles' : key.slice(0, k);
       const it = (TOPICS.find((x) => x.id === src) || { items: [] }).items.find((x) => x.word === key.slice(k + 1));
       return it ? { ...it, src } : null;
     }).filter(Boolean);
@@ -130,6 +135,29 @@
   }
 
   const topicById = (id) => (id === MY_ID ? myWordsTopic() : TOPICS.find((x) => x.id === id));
+
+  /* Nút "Bỏ chọn hết": bấm lần 1 hỏi lại (đổi chữ trong 3 giây), bấm lần 2 mới xoá hết Từ đang học */
+  function bindClearMyWords(btn, after) {
+    if (!btn) return;
+    const label = btn.textContent;
+    let armed = null;
+    btn.addEventListener('click', () => {
+      if (!armed) {
+        btn.textContent = t('myClearSure');
+        btn.classList.add('armed');
+        wiggle(btn);
+        armed = setTimeout(() => { armed = null; btn.textContent = label; btn.classList.remove('armed'); }, 3000);
+        return;
+      }
+      clearTimeout(armed);
+      armed = null;
+      btn.textContent = label;
+      btn.classList.remove('armed');
+      Store.clearMyWords();
+      Sound.pop();
+      after();
+    });
+  }
   const visible = (tp) => tp && (!tp.only || tp.only === (learnKo() ? 'ko' : 'en'));
   const topicName = (tp) => (learnKo() ? tp.ko : tp.en);
   const go = (hash) => { location.hash = hash; };
@@ -273,6 +301,7 @@
       <div class="my-note">
         ${n < MY_MIN_GAMES ? `<p>${n ? t('myFew') : t('myEmpty')}</p>` : ''}
         <button class="btn small" data-go="#/words">${t('myOpenDict')}</button>
+        ${n ? `<button class="btn small my-clear">${t('myClear')}</button>` : ''}
       </div>`;
 
     app.innerHTML = `
@@ -286,6 +315,7 @@
           ${names(a.en, a.vi)}
         </button>`).join('')}
       </div>`;
+    bindClearMyWords($('.my-clear', app), () => viewTopic(topicById(MY_ID)));
     Speech.say(topicName(topic));
   }
 
@@ -302,12 +332,28 @@
           <button class="navbtn" data-dir="-1" aria-label="Previous">${arrowSVG(-1)}</button>
           <span class="counter"></span>
           <button class="navbtn" data-dir="1" aria-label="Next">${arrowSVG(1)}</button>
+          <button class="auto-btn" aria-pressed="${!!Store.settings.autoNext}" aria-label="${t('autoNext')}">
+            <span aria-hidden="true">⏱️</span> ${t('autoNext')}</button>
         </div>
       </section>`;
 
     const area = $('.learn', app);
     const card = $('.card', app);
     const counter = $('.counter', app);
+    const autoBtn = $('.auto-btn', app);
+
+    /* Tự động chuyển: đọc xong từ thì chờ 3 giây rồi sang thẻ sau (bật/tắt bằng nút ⏱️, nhớ lựa chọn) */
+    const AUTO_DELAY = 3000;
+    let autoTimer = null;
+    let sayToken = 0;
+    function speak() {
+      clearTimeout(autoTimer);
+      const my = ++sayToken;
+      Speech.say(sayOf(topic.items[i])).then(() => {
+        if (my !== sayToken || !Store.settings.autoNext) return;
+        autoTimer = setTimeout(() => step(1), AUTO_DELAY);
+      });
+    }
 
     function show(dir) {
       const it = topic.items[i];
@@ -326,18 +372,38 @@
       void card.offsetWidth;
       if (dir) card.classList.add(dir > 0 ? 'slide-l' : 'slide-r');
       Store.markLearned(topic.id, it.word);
-      Speech.say(sayOf(it));
+      speak();
     }
 
     function step(d) {
+      clearTimeout(autoTimer);
       i = (i + d + n) % n;
       Sound.tap();
       if (d > 0 && i === 0) { celebrate(); Sound.correct(); }
       show(d);
     }
 
-    card.addEventListener('click', () => { bounce(card); Speech.say(sayOf(topic.items[i])); });
-    $$('.navbtn', app).forEach((b) => b.addEventListener('click', () => step(+b.dataset.dir)));
+    // Bé / bố mẹ tự chuyển thẻ. Khi đang "Tự chuyển 3s" thì khoá chuyển tiếp (nút ▶, phím →, Enter, vuốt sang trái)
+    const nextBtn = $('.navbtn[data-dir="1"]', app);
+    const manual = (d) => { if (d > 0 && Store.settings.autoNext) { wiggle(nextBtn); return; } step(d); };
+    const lockNext = () => {
+      const on = !!Store.settings.autoNext;
+      nextBtn.disabled = on;
+      nextBtn.classList.toggle('locked', on);
+    };
+
+    card.addEventListener('click', () => { bounce(card); speak(); });
+    $$('.navbtn', app).forEach((b) => b.addEventListener('click', () => manual(+b.dataset.dir)));
+    autoBtn.addEventListener('click', () => {
+      const on = !Store.settings.autoNext;
+      Store.set('autoNext', on);
+      autoBtn.setAttribute('aria-pressed', on);
+      lockNext();
+      bounce(autoBtn);
+      Sound.tap();
+      if (on) speak(); else clearTimeout(autoTimer);
+    });
+    lockNext();
 
     let x0 = null;
     let y0 = null;
@@ -347,18 +413,19 @@
       const dx = e.changedTouches[0].clientX - x0;
       const dy = e.changedTouches[0].clientY - y0;
       x0 = null;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) manual(dx < 0 ? 1 : -1);
     });
 
     const onKey = (e) => {
       if (!modal.hidden) return;
-      if (e.key === 'ArrowRight') step(1);
-      if (e.key === 'ArrowLeft') step(-1);
+      // Enter chỉ chuyển thẻ khi không đang đứng trên một nút khác (tránh bấm nhầm nút ⏱️)
+      if (e.key === 'ArrowRight' || (e.key === 'Enter' && !e.target.closest('button:not(.card)'))) { e.preventDefault(); manual(1); }
+      if (e.key === 'ArrowLeft') manual(-1);
     };
     document.addEventListener('keydown', onKey);
 
     show(0);
-    return () => document.removeEventListener('keydown', onKey);
+    return () => { clearTimeout(autoTimer); sayToken++; document.removeEventListener('keydown', onKey); };
   }
 
   /* ---------- Video ---------- */
@@ -718,7 +785,11 @@
           <button class="chip chip-my" data-topic="${MY_ID}">📌 ${t('myWords')} <b class="my-count">${Store.myWords.length}</b></button>
           ${topics.map((tp) => `<button class="chip" data-topic="${tp.id}">${tp.icon} ${isVi() ? tp.vi : tp.en}</button>`).join('')}
         </div>
-        <div class="dict-count"></div>
+        <div class="dict-bar">
+          <span class="dict-count"></span>
+          <button class="btn small my-clear">${t('myClear')}</button>
+        </div>
+        <p class="dict-hint">${t('myShiftHint')}</p>
       </div>
       <div class="dict-list"></div>`;
 
@@ -768,17 +839,40 @@
       Sound.tap();
       draw();
     }));
+    // Cập nhật một nút tick và dòng chứa nó theo trạng thái on/off
+    const paintTick = (btn, on) => {
+      btn.setAttribute('aria-pressed', on);
+      btn.textContent = on ? t('myOn') : t('myAdd');
+      btn.closest('.dict-row').classList.toggle('mine', on);
+    };
+    const updateCount = () => {
+      $('.my-count', app).textContent = Store.myWords.length;
+      $('.my-clear', app).hidden = !Store.myWords.length;
+    };
+    let lastTick = null;   // nút tick bấm gần nhất – mốc cho Shift + bấm
+
+    // Giữ Shift khi bấm thì trình duyệt hay bôi đen chữ giữa hai nút: chặn việc đó
+    list.addEventListener('mousedown', (e) => { if (e.shiftKey && e.target.closest('[data-my]')) e.preventDefault(); });
     list.addEventListener('click', (e) => {
       // Tick "Đang học": thêm / bỏ từ khỏi mục 📌 Từ đang học
       const my = e.target.closest('[data-my]');
       if (my) {
-        const on = Store.toggleMyWord(my.dataset.my);
-        my.setAttribute('aria-pressed', on);
-        my.textContent = on ? t('myOn') : t('myAdd');
-        my.closest('.dict-row').classList.toggle('mine', on);
-        $('.my-count', app).textContent = Store.myWords.length;
+        const ticks = $$('[data-my]', list);
+        const from = ticks.indexOf(lastTick);
+        if (e.shiftKey && from >= 0 && lastTick !== my) {
+          // Shift + bấm: mọi từ từ mốc đến từ vừa bấm (theo thứ tự đang hiện) đều theo trạng thái của mốc
+          const on = lastTick.getAttribute('aria-pressed') === 'true';
+          const to = ticks.indexOf(my);
+          ticks.slice(Math.min(from, to), Math.max(from, to) + 1).forEach((b) => { Store.setMyWord(b.dataset.my, on); paintTick(b, on); });
+          if (on) Sound.correct(); else Sound.tap();
+        } else {
+          const on = Store.toggleMyWord(my.dataset.my);
+          paintTick(my, on);
+          if (on) Sound.pop(); else Sound.tap();
+        }
+        lastTick = my;
+        updateCount();
         bounce(my);
-        if (on) Sound.pop(); else Sound.tap();
         return;
       }
       const en = e.target.closest('[data-say-en]');
@@ -786,7 +880,14 @@
       if (en) { bounce(en); Speech.say(en.dataset.sayEn, { lang: 'en' }); }
       if (ko) { bounce(ko); Speech.say(ko.dataset.sayKo, { lang: 'ko' }); }
     });
+    bindClearMyWords($('.my-clear', app), () => {
+      $$('[data-my]', list).forEach((b) => paintTick(b, false));
+      lastTick = null;
+      updateCount();
+      if (topicFilter === MY_ID) draw();
+    });
     draw();
+    updateCount();
   }
 
   /* ---------- 🖍️ Tô màu ---------- */

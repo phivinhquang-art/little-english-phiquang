@@ -133,7 +133,7 @@ const LESSONS = [
     words: ['Lion', 'Tiger', 'Elephant', 'Monkey', 'Giraffe', 'Zebra'],
     phrases: [['I can see a monkey.', 'aɪ kæn si ə ˈmʌŋki', 'Con nhìn thấy một con khỉ.'], ['The elephant is big.', 'ði ˈɛləfənt ɪz bɪɡ', 'Con voi thì to.']],
     practice: ['Walk like each animal: stomp like an elephant, stretch tall like a giraffe.', 'Đi như con vật: dậm chân như voi, vươn cao như hươu.'] },
-  { id: '4-4', age: 4, title: 'Diggers at Work', vi: 'Xe công trình', topic: 'construction', kind: 'point',
+  { id: '4-4', age: 4, title: 'Diggers at Work', vi: 'Xe công trình', topic: 'vehicles', kind: 'point',
     words: ['Excavator', 'Bulldozer', 'Dump truck', 'Crane', 'Roller', 'Concrete truck'],
     phrases: [['The excavator digs.', 'ði ˈɛkskəˌveɪtər dɪɡz', 'Máy xúc đào đất.'], ['The crane lifts.', 'ðə kreɪn lɪfts', 'Cần cẩu nâng hàng.']],
     practice: ['Build with blocks: one child is the crane, one is the dump truck.', 'Xếp khối: một bạn làm cần cẩu, một bạn làm xe ben.'] },

@@ -31,8 +31,6 @@
     ],
     vehicles: [
       X('Scooter', '🛴', 'Xe trượt scooter', '킥보드', 'kikbodeu', 'ˈskutər'),
-      X('Canoe', '🛶', 'Thuyền ca-nô', '카누', 'kanu', 'kəˈnu'),
-      X('Cable car', '🚡', 'Cáp treo', '케이블카', 'keibeulka', 'ˈkeɪbəl ˌkɑr'),
       X('Subway', '🚇', 'Tàu điện ngầm', '지하철', 'jihacheol', 'ˈsʌbˌweɪ'),
     ],
     fruits: [
@@ -254,7 +252,7 @@
     Hippo: 'ˈhɪpoʊ', Crocodile: 'ˈkrɑkəˌdaɪl', Snake: 'sneɪk', Shrimp: 'ʃrɪmp', Squid: 'skwɪd', Shell: 'ʃɛl',
     Penguin: 'ˈpɛŋɡwɪn', Caterpillar: 'ˈkætərˌpɪlər', Mosquito: 'məˈskitoʊ', Cricket: 'ˈkrɪkɪt',
     Taxi: 'ˈtæksi', 'Fire truck': 'ˈfaɪər ˌtrʌk', Ambulance: 'ˈæmbjələns', 'Police car': 'pəˈlis ˌkɑr',
-    Plane: 'pleɪn', Avocado: 'ˌævəˈkɑdoʊ', Child: 'tʃaɪld', Uncle: 'ˈʌŋkəl', Head: 'hɛd', Hair: 'hɛr', Helicopter: 'ˈhɛlɪˌkɑptər', Boat: 'boʊt', Ship: 'ʃɪp',
+    Plane: 'pleɪn', Avocado: 'ˌævəˈkɑdoʊ', Child: 'tʃaɪld', Uncle: 'ˈʌŋkəl', Head: 'hɛd', Hair: 'hɛr', 'Rescue truck': 'ˈrɛskju ˌtrʌk', 'Garbage truck': 'ˈɡɑrbɪdʒ ˌtrʌk', Helicopter: 'ˈhɛlɪˌkɑptər', Boat: 'boʊt', Ship: 'ʃɪp',
     'Concrete truck': 'ˈkɑnkrit ˌtrʌk', Forklift: 'ˈfɔrkˌlɪft', Worker: 'ˈwɝkər', 'Tower crane': 'ˈtaʊər ˌkreɪn',
     Strawberry: 'ˈstrɔˌbɛri', Pineapple: 'ˈpaɪˌnæpəl', Mango: 'ˈmæŋɡoʊ', Cherry: 'ˈtʃɛri', Lemon: 'ˈlɛmən',
     Pear: 'pɛr', Peach: 'pitʃ', Onion: 'ˈʌnjən', Garlic: 'ˈɡɑrlɪk', Mushroom: 'ˈmʌʃˌrum', Eggplant: 'ˈɛɡˌplænt',

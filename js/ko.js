@@ -31,7 +31,7 @@ const KO = {
   // Xe cộ
   Car: ['자동차', 'jadongcha'], Bus: ['버스', 'beoseu'], Bicycle: ['자전거', 'jajeongeo'], Motorbike: ['오토바이', 'otobai'],
   Truck: ['트럭', 'teureok'], Taxi: ['택시', 'taeksi'], 'Fire truck': ['소방차', 'sobangcha'], Ambulance: ['구급차', 'gugeupcha'],
-  'Police car': ['경찰차', 'gyeongchalcha'], Train: ['기차', 'gicha'], Plane: ['비행기', 'bihaenggi'], Helicopter: ['헬리콥터', 'hellikopteo'],
+  'Police car': ['경찰차', 'gyeongchalcha'], 'Rescue truck': ['견인차', 'gyeonincha'], 'Garbage truck': ['쓰레기차', 'sseuregicha'], Train: ['기차', 'gicha'], Plane: ['비행기', 'bihaenggi'], Helicopter: ['헬리콥터', 'hellikopteo'],
   Boat: ['보트', 'boteu'], Ship: ['배', 'bae'],
   // Xe công trình
   Excavator: ['굴착기', 'gulchakgi'], Bulldozer: ['불도저', 'buldojeo'], 'Dump truck': ['덤프트럭', 'deompeuteureok'],
@@ -98,7 +98,7 @@ const KO = {
 // Tên chủ đề bằng tiếng Hàn
 const KO_TOPIC = {
   hangul: '한글', numbers: '숫자', colors: '색깔', shapes: '모양', animals: '동물 친구', zoo: '동물원', sea: '바다 동물',
-  bugs: '곤충', vehicles: '탈것', construction: '공사 차량', fruits: '과일', vegetables: '채소', food: '음식', body: '몸',
+  bugs: '곤충', vehicles: '탈것', fruits: '과일', vegetables: '채소', food: '음식', body: '몸',
   family: '가족', feelings: '기분', actions: '동작', clothes: '옷', home: '우리 집', toys: '장난감', school: '학교',
   jobs: '직업', music: '음악', weather: '날씨',
 };

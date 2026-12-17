@@ -180,16 +180,14 @@ const TOPICS = [
       E('Fire truck', '🚒', 'Xe cứu hoả'),
       E('Ambulance', '🚑', 'Xe cứu thương'),
       E('Police car', '🚓', 'Xe cảnh sát'),
+      E('Rescue truck', '🚨', 'Xe cứu hộ'),
+      E('Garbage truck', '🚛', 'Xe chở rác'),
       E('Train', '🚆', 'Tàu hoả'),
       E('Plane', '✈️', 'Máy bay'),
       E('Helicopter', '🚁', 'Trực thăng'),
       E('Boat', '⛵', 'Thuyền buồm'),
       E('Ship', '🚢', 'Tàu thuỷ'),
-    ],
-  },
-  {
-    id: 'construction', en: 'Diggers', vi: 'Xe công trình', icon: '🚜', color: '#FFE066', dark: '#B8860B',
-    items: [
+      // Xe công trình (trước là chủ đề "Diggers", nay gộp vào Xe cộ)
       A('Excavator', 'excavator', 'Máy xúc'),
       A('Bulldozer', 'bulldozer', 'Máy ủi'),
       A('Dump truck', 'dumptruck', 'Xe ben'),
@@ -198,7 +196,6 @@ const TOPICS = [
       A('Crane', 'crane', 'Xe cần cẩu'),
       E('Tower crane', '🏗️', 'Cần cẩu tháp'),
       A('Forklift', 'forklift', 'Xe nâng'),
-      E('Worker', '👷', 'Công nhân'),
     ],
   },
 
@@ -451,7 +448,7 @@ TOPICS.forEach((t) => {
 const TOPIC_GROUPS = [
   { en: 'First Words', vi: 'Làm quen', icon: '⭐', ids: ['alphabet', 'numbers', 'colors', 'shapes'] },
   { en: 'Animals', vi: 'Thế giới động vật', icon: '🐾', ids: ['animals', 'zoo', 'sea', 'bugs'] },
-  { en: 'On the Go', vi: 'Xe cộ', icon: '🚦', ids: ['vehicles', 'construction'] },
+  { en: 'On the Go', vi: 'Xe cộ', icon: '🚦', ids: ['vehicles'] },
   { en: 'Yummy!', vi: 'Đồ ăn ngon', icon: '😋', ids: ['fruits', 'vegetables', 'food'] },
   {
     en: 'Me & My World', vi: 'Bé và thế giới quanh bé', icon: '🌍',

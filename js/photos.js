@@ -67,10 +67,10 @@ const PHOTOS = {
   'vehicles:Boat': 'Motorboat_at_Kankaria_lake.JPG',
   'vehicles:Ship': 'Icon_of_the_Seas_Puerto_Rico_2025_(cropped).jpg',
 
-  'construction:Excavator': 'Excavator_Postiguet_Beach_2.jpg',
-  'construction:Bulldozer': 'CatD9T.jpg',
-  'construction:Dump truck': 'Freightliner_M2_106_6x4_2014_(14240376744).jpg',
-  'construction:Worker': 'Viaduct_construction_(8683442563).jpg',
+  'vehicles:Excavator': 'Excavator_Postiguet_Beach_2.jpg',
+  'vehicles:Bulldozer': 'CatD9T.jpg',
+  'vehicles:Dump truck': 'Freightliner_M2_106_6x4_2014_(14240376744).jpg',
+  'vehicles:Worker': 'Viaduct_construction_(8683442563).jpg',
 
   'fruits:Apple': 'Pink_lady_and_cross_section.jpg',
   'fruits:Banana': 'Bananavarieties.jpg',
@@ -308,8 +308,8 @@ const PHOTOS_EXTRA = {
   'feelings:Sick': 'Adult_checks_a_young_girls_temperature_with_a_forehead_thermometer_indoors.jpg',
   'bugs:Mosquito': 'Aedes_Albopictus.jpg',
   'vehicles:Scooter': 'Ex_scooter,_Frankfurt_am_Main_(LRM_20210815_134347).jpg',
-  'construction:Concrete truck': 'Mercedes-Benz_Axor_based_cement_mixer_truck.JPG',
-  'construction:Forklift': 'Printing_houses_in_Tehran_-_11_March_2013_04.jpg',
+  'vehicles:Concrete truck': 'Mercedes-Benz_Axor_based_cement_mixer_truck.JPG',
+  'vehicles:Forklift': 'Printing_houses_in_Tehran_-_11_March_2013_04.jpg',
   'fruits:Peach': 'Autumn_Red_peaches.jpg',
   'fruits:Coconut': 'Coconut_(halved)_(3330701660).jpg',
   'fruits:Kiwi': 'Kiwi_(Actinidia_chinensis)_1_Luc_Viatour.jpg',
@@ -419,10 +419,12 @@ const PHOTOS_EXTRA = {
   'fantasy:Treasure': 'Whydah-gold.jpg',
   'home:Chair': 'Library_Chair_dakota_jackson.jpg',
   'birds:Rooster': 'Feral_rooster_on_Kauaʻi.jpg',
-  'construction:Tower crane': 'Tower_crane,_close-up.jpg',
-  'construction:Crane': 'Crane_dz.jpg',
-  'construction:Roller': 'Caterpillar_CB54B_roller_on_dirt_lot_in_Campbell.jpg',
+  'vehicles:Tower crane': 'Tower_crane,_close-up.jpg',
+  'vehicles:Crane': 'Crane_dz.jpg',
+  'vehicles:Roller': 'Caterpillar_CB54B_roller_on_dirt_lot_in_Campbell.jpg',
   'body:Hair': 'Girl_with_long_hair,_rear_view.jpg',
+  'vehicles:Rescue truck': 'Kuala_Lumpur_Malaysia_Tow-truck-01.jpg',
+  'vehicles:Garbage truck': 'Garbage_truck_in_Geneva.jpg',
 };
 Object.assign(PHOTOS, PHOTOS_EXTRA);
 
