@@ -1,0 +1,9 @@
+# Ảnh gốc (to, riêng tư) – web chỉ dùng bản thu nhỏ trong photos/
+Photo tự thêm/
+
+# File tạm của công cụ
+.claude/
+*.zip
+*.rar
+Thumbs.db
+desktop.ini
