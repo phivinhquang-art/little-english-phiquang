@@ -24,7 +24,7 @@
       funZone: 'Fun Zone', songs: 'Songs', stories: 'Stories', trace: 'Trace',
       wotd: 'Word of the Day', learnIt: 'Learn it',
       starsCount: 'stars',
-      autoNext: 'Auto 3s',
+      autoNext: 'Auto 2.25s',
       myClear: '🗑️ Remove all', myClearSure: 'Tap again to remove all', myShiftHint: 'Tip: tap “+ Learn” on one word, then hold Shift and tap another word to select every word in between.',
       myWords: 'My Words', myAdd: '+ Learn', myOn: '✓ Learning',
       myEmpty: 'No words yet. Open the Picture Dictionary and tap “+ Learn” next to the words your child is learning.',
@@ -61,7 +61,7 @@
       funZone: 'Góc vui chơi', songs: 'Bài vè', stories: 'Truyện', trace: 'Tô chữ',
       wotd: 'Từ của ngày', learnIt: 'Học ngay',
       starsCount: 'sao',
-      autoNext: 'Tự chuyển 3s',
+      autoNext: 'Tự chuyển 2,25s',
       myClear: '🗑️ Bỏ chọn hết', myClearSure: 'Bấm lần nữa để bỏ hết', myShiftHint: 'Mẹo: bấm “+ Học” ở một từ, rồi giữ phím Shift và bấm một từ khác để chọn hết các từ ở giữa.',
       myWords: 'Từ đang học', myAdd: '+ Học', myOn: '✓ Đang học',
       myEmpty: 'Chưa có từ nào. Mở Từ điển hình ảnh và bấm “+ Học” ở những từ bé đang học.',
@@ -323,7 +323,19 @@
   function viewLearn(topic, start) {
     setTheme(topic);
     const n = topic.items.length;
-    let i = Math.min(Math.max(0, start || 0), n - 1);
+    /*
+     * Thứ tự thẻ: mỗi lần mở là một thứ tự ngẫu nhiên mới (cả Từ đang học).
+     * Riêng ABC, Hangul, Số đếm (face 'big') giữ đúng thứ tự A→Z, 1→10.
+     * Mở từ một từ cụ thể (vd. "Từ của ngày" → #/learn/fruits/3) thì từ đó luôn hiện đầu tiên.
+     */
+    const first = Math.min(Math.max(0, start || 0), n - 1);
+    let items = topic.items;
+    let i = first;
+    if (topic.face !== 'big') {
+      const head = start ? [topic.items[first]] : [];
+      items = head.concat(shuffle(topic.items.filter((it) => !head.includes(it))));
+      i = 0;
+    }
     app.innerHTML = `
       ${topbar(`<span aria-hidden="true">${topic.icon}</span> ${rainbow(topicName(topic))}`, `#/topic/${topic.id}`)}
       <section class="learn">
@@ -342,21 +354,21 @@
     const counter = $('.counter', app);
     const autoBtn = $('.auto-btn', app);
 
-    /* Tự động chuyển: đọc xong từ thì chờ 3 giây rồi sang thẻ sau (bật/tắt bằng nút ⏱️, nhớ lựa chọn) */
-    const AUTO_DELAY = 3000;
+    /* Tự động chuyển: đọc xong từ thì chờ 2,25 giây rồi sang thẻ sau (bật/tắt bằng nút ⏱️, nhớ lựa chọn) */
+    const AUTO_DELAY = 2250;
     let autoTimer = null;
     let sayToken = 0;
     function speak() {
       clearTimeout(autoTimer);
       const my = ++sayToken;
-      Speech.say(sayOf(topic.items[i])).then(() => {
+      Speech.say(sayOf(items[i])).then(() => {
         if (my !== sayToken || !Store.settings.autoNext) return;
         autoTimer = setTimeout(() => step(1), AUTO_DELAY);
       });
     }
 
     function show(dir) {
-      const it = topic.items[i];
+      const it = items[i];
       const photo = photoHTML(topic.id, it, 'card-photo');
       card.classList.toggle('has-big', !!it.big);
       card.classList.toggle('has-photo', !!photo);
@@ -383,17 +395,16 @@
       show(d);
     }
 
-    // Bé / bố mẹ tự chuyển thẻ. Khi đang "Tự chuyển 3s" thì khoá chuyển tiếp (nút ▶, phím →, Enter, vuốt sang trái)
-    const nextBtn = $('.navbtn[data-dir="1"]', app);
-    const manual = (d) => { if (d > 0 && Store.settings.autoNext) { wiggle(nextBtn); return; } step(d); };
+    // Bé / bố mẹ tự chuyển thẻ. Khi đang "Tự chuyển" thì khoá cả hai chiều (nút ◀ ▶, phím ← → Enter, vuốt)
+    const navBtns = $$('.navbtn', app);
+    const manual = (d) => { if (Store.settings.autoNext) return; step(d); };
     const lockNext = () => {
       const on = !!Store.settings.autoNext;
-      nextBtn.disabled = on;
-      nextBtn.classList.toggle('locked', on);
+      navBtns.forEach((b) => { b.disabled = on; b.classList.toggle('locked', on); });
     };
 
     card.addEventListener('click', () => { bounce(card); speak(); });
-    $$('.navbtn', app).forEach((b) => b.addEventListener('click', () => manual(+b.dataset.dir)));
+    navBtns.forEach((b) => b.addEventListener('click', () => manual(+b.dataset.dir)));
     autoBtn.addEventListener('click', () => {
       const on = !Store.settings.autoNext;
       Store.set('autoNext', on);
