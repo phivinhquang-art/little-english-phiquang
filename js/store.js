@@ -15,7 +15,9 @@ const Store = (() => {
     stars: data.stars || 0,        // tổng số sao bé đã nhận
     lessons: data.lessons || [],   // bài học đã xong, dạng 'en:2-1' / 'ko:2-1'
     // "Từ đang học" bố mẹ chọn trong Từ điển, dạng 'animals:Dog' (chủ đề Diggers cũ đã gộp vào vehicles)
-    myWords: (data.myWords || []).map((k) => k.replace(/^construction:/, 'vehicles:')),
+    // (đổi tên cũ: Grandma → Grandmother, Grandpa → Grandfather)
+    myWords: (data.myWords || []).map((k) => k.replace(/^construction:/, 'vehicles:')
+      .replace(/^family:Grandma$/, 'family:Grandmother').replace(/^family:Grandpa$/, 'family:Grandfather')),
     settings: { ...DEFAULT_SETTINGS, ...(data.settings || {}) },
   };
 

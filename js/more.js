@@ -258,7 +258,7 @@
     Pear: 'pɛr', Peach: 'pitʃ', Onion: 'ˈʌnjən', Garlic: 'ˈɡɑrlɪk', Mushroom: 'ˈmʌʃˌrum', Eggplant: 'ˈɛɡˌplænt',
     Chili: 'ˈtʃɪli', Peanut: 'ˈpiˌnʌt', Candy: 'ˈkændi', Pizza: 'ˈpitsə',
     Face: 'feɪs', Hand: 'hænd', Arm: 'ɑrm', Leg: 'lɛɡ', Foot: 'fʊt', Tooth: 'tuθ', Tongue: 'tʌŋ',
-    Brother: 'ˈbrʌðər', Sister: 'ˈsɪstər', Grandma: 'ˈɡrænˌmɑ', Grandpa: 'ˈɡrænˌpɑ', Family: 'ˈfæməli',
+    Brother: 'ˈbrʌðər', Sister: 'ˈsɪstər', Grandmother: 'ˈɡrænˌmʌðər', Grandfather: 'ˈɡrænˌfɑðər', Family: 'ˈfæməli',
     Scared: 'skɛrd', Surprised: 'sərˈpraɪzd', Sick: 'sɪk', Silly: 'ˈsɪli', Excited: 'ɪkˈsaɪtɪd', Shy: 'ʃaɪ',
     'Ride a bike': 'ˈraɪd ə ˈbaɪk', Read: 'rid', Write: 'raɪt', Climb: 'klaɪm', Eat: 'it', Sleep: 'slip',
     Shorts: 'ʃɔrts', Dress: 'drɛs', Jacket: 'ˈdʒækɪt', Boots: 'buts', Scarf: 'skɑrf', Gloves: 'ɡlʌvz', Glasses: 'ˈɡlæsɪz',

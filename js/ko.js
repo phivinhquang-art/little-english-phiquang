@@ -57,7 +57,7 @@ const KO = {
   Arm: ['팔', 'pal'], Leg: ['다리', 'dari'], Foot: ['발', 'bal'], Tooth: ['이', 'i'], Tongue: ['혀', 'hyeo'],
   // Gia đình
   Mother: ['엄마', 'eomma'], Father: ['아빠', 'appa'], Child: ['아이', 'ai'], Uncle: ['삼촌', 'samchon'], Baby: ['아기', 'agi'], Brother: ['형 / 오빠', 'hyeong / oppa'],
-  Sister: ['누나 / 언니', 'nuna / eonni'], Grandma: ['할머니', 'halmeoni'], Grandpa: ['할아버지', 'harabeoji'], Family: ['가족', 'gajok'],
+  Sister: ['누나 / 언니', 'nuna / eonni'], Grandmother: ['할머니', 'halmeoni'], Grandfather: ['할아버지', 'harabeoji'], Family: ['가족', 'gajok'],
   // Cảm xúc
   Happy: ['기뻐요', 'gippeoyo'], Sad: ['슬퍼요', 'seulpeoyo'], Angry: ['화나요', 'hwanayo'], Scared: ['무서워요', 'museowoyo'],
   Surprised: ['놀라요', 'nollayo'], Sleepy: ['졸려요', 'jollyeoyo'], Sick: ['아파요', 'apayo'], Silly: ['장난꾸러기', 'jangnankkureogi'],
