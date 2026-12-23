@@ -233,7 +233,17 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 4px s
 
 .options { display: grid; gap: 16px; grid-template-columns: repeat(2, 1fr); width: 100%; max-width: min(640px, 110vh); margin: 0 auto; }
 .options.n3 { grid-template-columns: repeat(3, 1fr); }
-.options.n4 { max-width: min(560px, 75vh); }
+/* 4 hình: điện thoại dọc xếp 2×2, mỗi ô vuông vừa chiều cao màn hình */
+.options.n4 { max-width: min(760px, calc((100vh - 230px) * 1.05)); gap: 18px; }
+/*
+ * Màn hình ngang (máy tính): 2×2 ô ngang 4:3 (đa số ảnh thật là ảnh ngang),
+ * cao vừa khít màn hình (trừ thanh tiêu đề + ngôi sao ~250px) → ảnh to nhất có thể.
+ */
+@media (min-aspect-ratio: 5/4) and (min-width: 900px) {
+  #app:has(.options.n4) { max-width: 1600px; }   /* trang Find it được rộng hơn các trang khác */
+  .options.n4 { max-width: min(1500px, 96vw, calc((100vh - 250px) * 1.333 + 22px)); gap: 22px; }
+  .options.n4 .opt { aspect-ratio: 4 / 3; font-size: min(14vw, 24vh, 240px); }   /* chữ cái / số / emoji to theo ô */
+}
 .opt {
   aspect-ratio: 1;
   background: var(--card);

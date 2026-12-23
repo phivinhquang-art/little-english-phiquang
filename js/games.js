@@ -27,11 +27,9 @@ function pickTarget(items, last) {
   return pool[rand(pool.length)];
 }
 
-/* 👂 Find it! – nghe một từ, chọn đúng hình. Số lựa chọn tăng dần sau mỗi 3 lần đúng. */
-function findGame({ root, topic, easy, replay, win }) {
-  let size = easy ? 2 : 3;
-  const max = easy ? 3 : 4;
-  let streak = 0;
+/* 👂 Find it! – nghe một từ, chọn đúng hình trong 4 hình (chủ đề ít hơn 4 từ thì bằng số từ). */
+function findGame({ root, topic, replay, win }) {
+  const size = Math.min(4, topic.items.length);
   let last = null;
   let timer = null;
 
@@ -58,8 +56,6 @@ function findGame({ root, topic, easy, replay, win }) {
         btn.classList.add('correct');
         win();
         Speech.say(`${gameName(o)}! ${praise()}`);
-        streak++;
-        if (streak % 3 === 0 && size < max) size++;
         timer = setTimeout(round, 1900);
       });
     });

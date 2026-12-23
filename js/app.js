@@ -362,9 +362,25 @@
       clearTimeout(autoTimer);
       const my = ++sayToken;
       Speech.say(sayOf(items[i])).then(() => {
-        if (my !== sayToken || !Store.settings.autoNext) return;
+        if (my !== sayToken) return;
+        if (i === n - 1) { finish(); return; }   // thẻ cuối: dừng hẳn, không quay lại thẻ đầu
+        if (!Store.settings.autoNext) return;
         autoTimer = setTimeout(() => step(1), AUTO_DELAY);
       });
+    }
+
+    /* Học hết thẻ cuối: chúc mừng một lần; nếu đang tự chuyển thì tắt luôn để mở khoá nút ◀ */
+    let finished = false;
+    function finish() {
+      if (finished) return;
+      finished = true;
+      celebrate();
+      Sound.correct();
+      if (Store.settings.autoNext) {
+        Store.set('autoNext', false);
+        autoBtn.setAttribute('aria-pressed', false);
+        updateNav();
+      }
     }
 
     function show(dir) {
@@ -384,23 +400,31 @@
       void card.offsetWidth;
       if (dir) card.classList.add(dir > 0 ? 'slide-l' : 'slide-r');
       Store.markLearned(topic.id, it.word);
+      updateNav();
       speak();
     }
 
+    // Không vòng lại: ở thẻ đầu không lùi được, ở thẻ cuối không tiến được
     function step(d) {
+      const j = i + d;
+      if (j < 0 || j >= n) return;
       clearTimeout(autoTimer);
-      i = (i + d + n) % n;
+      i = j;
       Sound.tap();
-      if (d > 0 && i === 0) { celebrate(); Sound.correct(); }
       show(d);
     }
 
     // Bé / bố mẹ tự chuyển thẻ. Khi đang "Tự chuyển" thì khoá cả hai chiều (nút ◀ ▶, phím ← → Enter, vuốt)
     const navBtns = $$('.navbtn', app);
     const manual = (d) => { if (Store.settings.autoNext) return; step(d); };
-    const lockNext = () => {
-      const on = !!Store.settings.autoNext;
-      navBtns.forEach((b) => { b.disabled = on; b.classList.toggle('locked', on); });
+    // Nút ◀ ▶ mờ đi khi đang tự chuyển, hoặc khi đã ở thẻ đầu / thẻ cuối
+    const updateNav = () => {
+      const auto = !!Store.settings.autoNext;
+      navBtns.forEach((b) => {
+        const off = auto || (+b.dataset.dir < 0 ? i === 0 : i === n - 1);
+        b.disabled = off;
+        b.classList.toggle('locked', off);
+      });
     };
 
     card.addEventListener('click', () => { bounce(card); speak(); });
@@ -409,12 +433,13 @@
       const on = !Store.settings.autoNext;
       Store.set('autoNext', on);
       autoBtn.setAttribute('aria-pressed', on);
-      lockNext();
+      updateNav();
       bounce(autoBtn);
       Sound.tap();
-      if (on) speak(); else clearTimeout(autoTimer);
+      if (!on) { clearTimeout(autoTimer); return; }
+      // Bật lại khi đang ở thẻ cuối thì học lại từ thẻ đầu
+      if (i === n - 1) { finished = false; i = 0; show(-1); } else speak();
     });
-    lockNext();
 
     let x0 = null;
     let y0 = null;
