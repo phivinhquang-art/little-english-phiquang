@@ -25,6 +25,12 @@
       wotd: 'Word of the Day', learnIt: 'Learn it',
       starsCount: 'stars',
       autoNext: 'Auto 2.25s',
+      proForAdults: 'For grown-ups', proTitle: 'Engineer English', proGroupsN: 'groups', proTermsN: 'terms',
+      proSub: 'Construction, MEP, QS & payment, bidding, FIDIC, meetings – for grown-ups',
+      proSearch: 'Search English or Vietnamese…', proNone: 'No matching terms.', proAll: 'All terms',
+      proCards: 'Flashcards', proQuiz: 'Quiz', proListen: '▶ Listen all', proStop: '■ Stop',
+      proExample: 'Example', proShow: 'Tap to show the meaning', proCardHint: 'Tap the card (or press Space) to show / hear again · ← → to move',
+      proQuizAsk: 'Which English term means:', proAgain: 'Try again', proBackList: 'Word list', proPerfect: 'Perfect!',
       myClear: '🗑️ Remove all', myClearSure: 'Tap again to remove all', myShiftHint: 'Tip: tap “+ Learn” on one word, then hold Shift and tap another word to select every word in between.',
       myWords: 'My Words', myAdd: '+ Learn', myOn: '✓ Learning',
       myEmpty: 'No words yet. Open the Picture Dictionary and tap “+ Learn” next to the words your child is learning.',
@@ -62,6 +68,12 @@
       wotd: 'Từ của ngày', learnIt: 'Học ngay',
       starsCount: 'sao',
       autoNext: 'Tự chuyển 2,25s',
+      proForAdults: 'Dành cho người lớn', proTitle: 'Tiếng Anh kỹ sư', proGroupsN: 'nhóm', proTermsN: 'từ',
+      proSub: 'Xây dựng, cơ điện, khối lượng & thanh toán, đấu thầu, FIDIC, họp & email – dành cho người lớn',
+      proSearch: 'Tìm tiếng Anh hoặc tiếng Việt…', proNone: 'Không tìm thấy từ nào.', proAll: 'Tất cả',
+      proCards: 'Thẻ ghi nhớ', proQuiz: 'Trắc nghiệm', proListen: '▶ Nghe tất cả', proStop: '■ Dừng',
+      proExample: 'Ví dụ', proShow: 'Chạm để xem nghĩa', proCardHint: 'Chạm vào thẻ (hoặc phím Space) để xem nghĩa / nghe lại · ← → để chuyển thẻ',
+      proQuizAsk: 'Từ tiếng Anh nào có nghĩa:', proAgain: 'Làm lại', proBackList: 'Danh sách từ', proPerfect: 'Tuyệt vời!',
       myClear: '🗑️ Bỏ chọn hết', myClearSure: 'Bấm lần nữa để bỏ hết', myShiftHint: 'Mẹo: bấm “+ Học” ở một từ, rồi giữ phím Shift và bấm một từ khác để chọn hết các từ ở giữa.',
       myWords: 'Từ đang học', myAdd: '+ Học', myOn: '✓ Đang học',
       myEmpty: 'Chưa có từ nào. Mở Từ điển hình ảnh và bấm “+ Học” ở những từ bé đang học.',
@@ -285,7 +297,17 @@
         <section class="group">
           <h2 class="group-title"><span aria-hidden="true">${g.icon}</span> ${isVi() ? g.vi : g.en}</h2>
           <nav class="grid" aria-label="${esc(g.en)}">${g.ids.map(topicById).filter(visible).map(tile).join('')}</nav>
-        </section>`).join('')}`;
+        </section>`).join('')}
+      <section class="group pro-home">
+        <h2 class="group-title"><span aria-hidden="true">👷</span> ${t('proForAdults')}</h2>
+        <nav class="grid">
+          <button class="tile pro-tile" style="--c:#C9D3FF;--cd:#3D3570" data-go="#/pro">
+            <span class="ic" aria-hidden="true">👷</span>
+            ${names('Engineer English', 'Tiếng Anh kỹ sư')}
+            <span class="prog">${PRO_GROUPS.length} ${t('proGroupsN')} · ${proAllItems().length} ${t('proTermsN')}</span>
+          </button>
+        </nav>
+      </section>`;
   }
 
   /* ---------- Trang chủ đề: chọn học, xem video hoặc chơi ---------- */
@@ -807,6 +829,238 @@
     return stop;
   }
 
+  /* ---------- 👷 Tiếng Anh kỹ sư (người lớn; dữ liệu trong js/pro.js, chỉ tiếng Anh + nghĩa tiếng Việt) ---------- */
+  const PRO_RATE = 0.95;   // người lớn: đọc nhanh hơn phần của bé
+  const PRO_SLOW = 0.6;
+  // Đọc to cho tự nhiên: "A / B" → "A, B", bỏ ngoặc, "&" → "and", bỏ "…"
+  const proSpeakable = (s) => String(s).replace(/\s*[/·(]\s*/g, ', ').replace(/\s*\)\s*/g, ' ').replace(/&/g, ' and ')
+    .replace(/…/g, '').replace(/\s*,\s*,/g, ',').replace(/\s+/g, ' ').trim();
+  const proSay = (text, slow) => Speech.say(proSpeakable(text), { lang: 'en', rate: slow ? PRO_SLOW : PRO_RATE });
+  const proAllItems = () => PRO_GROUPS.flatMap((g) => g.items);
+  const proGroup = (id) => (id === 'all'
+    ? { id: 'all', icon: '📚', en: TEXT.en.proAll, vi: TEXT.vi.proAll, color: '#E0E7FF', items: proAllItems() }
+    : PRO_GROUPS.find((g) => g.id === id));
+  const proName = (g) => (isVi() ? g.vi : g.en);
+  const proTheme = (g) => setTheme({ color: g ? g.color : '#E0E7FF', dark: '#3D3570' });
+  // Tìm không dấu: "thanh toan" cũng ra "thanh toán"
+  const proPlain = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
+
+  const proCardHTML = (it, k) => `
+    <div class="pro-card" data-k="${k}">
+      <div class="pro-head"><b class="pro-en">${esc(it.en)}</b>${it.ipa ? `<span class="pron">/${esc(it.ipa)}/</span>` : ''}</div>
+      <div class="pro-vi">${esc(it.vi)}</div>
+      ${it.ex ? `<div class="pro-ex">“${esc(it.ex)}”<span class="pro-exvi">${esc(it.exVi)}</span></div>` : ''}
+      <div class="pro-btns">
+        <button class="btn small" data-pro-say="${esc(it.en)}" aria-label="${t('listenBtn')}">🔊</button>
+        <button class="btn small ghost" data-pro-slow="${esc(it.en)}" aria-label="${t('slow')}">🐢</button>
+        ${it.ex ? `<button class="btn small ghost" data-pro-say="${esc(it.ex)}">🔊 ${t('proExample')}</button>` : ''}
+      </div>
+    </div>`;
+
+  // Nút nghe trong danh sách / kết quả tìm kiếm. before(): việc cần làm trước (vd. dừng "Nghe tất cả")
+  function bindProSay(root, before = () => {}) {
+    root.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-pro-say], [data-pro-slow]');
+      if (!b) return;
+      before();
+      bounce(b);
+      proSay(b.dataset.proSay || b.dataset.proSlow, !!b.dataset.proSlow);
+    });
+  }
+
+  /* Trang đầu: ô tìm kiếm (mọi nhóm) + các nhóm */
+  function viewProHub() {
+    proTheme(null);
+    const all = proAllItems();
+    app.innerHTML = `
+      ${topbar(`<span aria-hidden="true">👷</span> ${t('proTitle')}`, '#/', langSwitch())}
+      <p class="subtitle">${t('proSub')}</p>
+      <div class="pro-tools"><input class="dict-search pro-search" type="search" placeholder="${t('proSearch')}" aria-label="${t('proSearch')}"></div>
+      <div class="pro-results" hidden></div>
+      <nav class="phrase-cats pro-groups">
+        ${PRO_GROUPS.concat([proGroup('all')]).map((g) => `<button class="tile" style="--c:${g.color};--cd:#3D3570" data-go="#/pro/${g.id}">
+          <span class="ic" aria-hidden="true">${g.icon}</span>
+          ${names(g.en, g.vi)}
+          <span class="prog">${g.items.length}</span>
+        </button>`).join('')}
+      </nav>`;
+    const results = $('.pro-results', app);
+    const groups = $('.pro-groups', app);
+    $('.pro-search', app).addEventListener('input', (e) => {
+      const q = proPlain(e.target.value.trim());
+      results.hidden = !q;
+      groups.hidden = !!q;
+      if (!q) return;
+      const rows = all.filter((it) => [it.en, it.vi, it.ex, it.exVi].some((s) => proPlain(s).includes(q)));
+      results.innerHTML = rows.length ? rows.map(proCardHTML).join('') : `<p class="subtitle">${t('proNone')}</p>`;
+    });
+    bindProSay(results);
+  }
+
+  /* Danh sách một nhóm + Nghe tất cả (đọc thuật ngữ rồi câu ví dụ, lần lượt từng mục) */
+  function viewProList(id) {
+    const g = proGroup(id);
+    if (!g) return viewProHub();
+    proTheme(g);
+    app.innerHTML = `
+      ${topbar(`<span aria-hidden="true">${g.icon}</span> ${esc(proName(g))}`, '#/pro', langSwitch())}
+      ${isVi() ? '' : `<p class="subtitle">${esc(g.vi)}</p>`}
+      <div class="pro-modes">
+        <button class="btn" data-go="#/pro/${g.id}/cards">🃏 ${t('proCards')}</button>
+        <button class="btn" data-go="#/pro/${g.id}/quiz">❓ ${t('proQuiz')}</button>
+        <button class="btn" id="proPlay">${t('proListen')}</button>
+      </div>
+      <div class="pro-list">${g.items.map(proCardHTML).join('')}</div>`;
+
+    let token = 0;
+    const btn = $('#proPlay', app);
+    const cards = $$('.pro-card', app);
+    const stop = () => { token++; Speech.stop(); cards.forEach((c) => c.classList.remove('on')); btn.textContent = t('proListen'); };
+    btn.addEventListener('click', async () => {
+      if (btn.textContent === t('proStop')) { stop(); return; }
+      const tk = ++token;
+      btn.textContent = t('proStop');
+      for (const [k, card] of cards.entries()) {
+        cards.forEach((c) => c.classList.toggle('on', c === card));
+        card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        const it = g.items[k];
+        await proSay(it.en);
+        if (tk !== token) return;
+        await wait(700);
+        if (it.ex) { await proSay(it.ex); if (tk !== token) return; }
+        await wait(1200);
+        if (tk !== token) return;
+      }
+      stop();
+    });
+    bindProSay($('.pro-list', app), () => { if (btn.textContent === t('proStop')) stop(); });
+    return stop;
+  }
+
+  /* Thẻ ghi nhớ: mặt trước là thuật ngữ tiếng Anh; chạm để xem nghĩa + câu ví dụ. Xáo thứ tự mỗi lần mở, dừng ở thẻ cuối */
+  function viewProCards(id) {
+    const g = proGroup(id);
+    if (!g) return viewProHub();
+    proTheme(g);
+    const items = shuffle(g.items);
+    const n = items.length;
+    let i = 0;
+    let open = false;
+    app.innerHTML = `
+      ${topbar(`<span aria-hidden="true">🃏</span> ${esc(proName(g))}`, `#/pro/${g.id}`)}
+      <section class="learn pro-flash">
+        <button class="card pro-fcard" aria-live="polite"></button>
+        <div class="nav">
+          <button class="navbtn" data-dir="-1" aria-label="Previous">${arrowSVG(-1)}</button>
+          <span class="counter"></span>
+          <button class="navbtn" data-dir="1" aria-label="Next">${arrowSVG(1)}</button>
+        </div>
+        <p class="pro-hint">${t('proCardHint')}</p>
+      </section>`;
+    const card = $('.pro-fcard', app);
+    const counter = $('.counter', app);
+    const navBtns = $$('.navbtn', app);
+
+    function show() {
+      const it = items[i];
+      card.classList.toggle('open', open);
+      card.innerHTML = `
+        <span class="pro-fen">${esc(it.en)}</span>
+        ${it.ipa ? `<span class="pron">/${esc(it.ipa)}/</span>` : ''}
+        ${open ? `<span class="pro-fvi">${esc(it.vi)}</span>
+          ${it.ex ? `<span class="pro-ex">“${esc(it.ex)}”<span class="pro-exvi">${esc(it.exVi)}</span></span>` : ''}`
+          : `<span class="pro-reveal">👀 ${t('proShow')}</span>`}`;
+      counter.textContent = `${i + 1} / ${n}`;
+      navBtns.forEach((b) => {
+        const off = +b.dataset.dir < 0 ? i === 0 : i === n - 1;
+        b.disabled = off;
+        b.classList.toggle('locked', off);
+      });
+    }
+    function go(d) {
+      const j = i + d;
+      if (j < 0 || j >= n) return;
+      i = j;
+      open = false;
+      Sound.tap();
+      show();
+      proSay(items[i].en);
+    }
+    function flip() {
+      if (open) { proSay(items[i].en); return; }
+      open = true;
+      show();
+      if (items[i].ex) proSay(items[i].ex);
+      if (i === n - 1) { celebrate(); Sound.correct(); }
+    }
+    card.addEventListener('click', flip);
+    navBtns.forEach((b) => b.addEventListener('click', () => go(+b.dataset.dir)));
+    const onKey = (e) => {
+      if (!modal.hidden) return;
+      if (e.key === 'ArrowRight') go(1);
+      if (e.key === 'ArrowLeft') go(-1);
+      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); }
+    };
+    document.addEventListener('keydown', onKey);
+    show();
+    proSay(items[0].en);
+    return () => document.removeEventListener('keydown', onKey);
+  }
+
+  /* Trắc nghiệm: hiện nghĩa tiếng Việt, chọn đúng thuật ngữ tiếng Anh trong 4 đáp án; 10 câu mỗi lượt */
+  function viewProQuiz(id) {
+    const g = proGroup(id);
+    if (!g) return viewProHub();
+    proTheme(g);
+    const pool = g.items.length >= 4 ? g.items : proAllItems();   // đáp án nhiễu lấy cùng nhóm cho khó hơn
+    const qs = shuffle(g.items).slice(0, Math.min(10, g.items.length));
+    let k = 0;
+    let score = 0;
+    let timer = null;
+    app.innerHTML = `
+      ${topbar(`<span aria-hidden="true">❓</span> ${esc(proName(g))}`, `#/pro/${g.id}`)}
+      <section class="pro-quiz"></section>`;
+    const root = $('.pro-quiz', app);
+
+    function ask() {
+      if (k >= qs.length) { end(); return; }
+      const it = qs[k];
+      const opts = shuffle([it, ...sample(pool, 3, [it])]);
+      root.innerHTML = `
+        <div class="pq-top"><span>${k + 1} / ${qs.length}</span><span>✅ ${score}</span></div>
+        <p class="pq-ask">${t('proQuizAsk')}</p>
+        <div class="pq-vi">${esc(it.vi)}</div>
+        <div class="pq-opts">${opts.map((o, j) => `<button class="pq-opt" data-j="${j}">${esc(o.en)}</button>`).join('')}</div>`;
+      let done = false;
+      const btns = $$('.pq-opt', root);
+      btns.forEach((b) => b.addEventListener('click', () => {
+        if (done) return;
+        done = true;
+        const right = opts[+b.dataset.j] === it;
+        if (right) { score++; b.classList.add('right'); Sound.correct(); } else {
+          b.classList.add('wrong');
+          wiggle(b);
+          btns[opts.indexOf(it)].classList.add('right');
+        }
+        proSay(it.en);
+        timer = setTimeout(() => { k++; ask(); }, right ? 1500 : 2800);
+      }));
+    }
+    function end() {
+      if (score === qs.length) celebrate(40); else if (score >= qs.length * 0.7) celebrate();
+      root.innerHTML = `
+        <div class="pq-end">
+          <div class="pq-score">${score} / ${qs.length}</div>
+          ${score === qs.length ? `<p class="pq-ask">${t('proPerfect')}</p>` : ''}
+          <button class="btn" id="pqAgain">🔄 ${t('proAgain')}</button>
+          <button class="btn ghost" data-go="#/pro/${g.id}">📖 ${t('proBackList')}</button>
+        </div>`;
+      $('#pqAgain', root).addEventListener('click', () => { cleanup = viewProQuiz(id); });
+    }
+    ask();
+    return () => clearTimeout(timer);
+  }
+
   /* ---------- 📕 Từ điển hình ảnh ---------- */
   function viewWords() {
     setTheme(null);
@@ -1128,6 +1382,14 @@
     if (view === 'print') return viewPrint(a);
     if (view === 'phrases') { if (a) { cleanup = viewPhrases(a); return; } return viewPhraseCats(); }
     if (view === 'words') return viewWords();
+    // 👷 Tiếng Anh kỹ sư: #/pro · #/pro/<nhóm> · #/pro/<nhóm>/cards · #/pro/<nhóm>/quiz
+    if (view === 'pro') {
+      if (!a) return viewProHub();
+      if (b === 'cards') { cleanup = viewProCards(a); return; }
+      if (b === 'quiz') { cleanup = viewProQuiz(a); return; }
+      cleanup = viewProList(a);
+      return;
+    }
     if (view === 'credits') return viewCredits();
     if (view === 'color') return viewColoring(Number(a) || 0);
     if (view === 'topic' && topicById(a)) return viewTopic(topicById(a));

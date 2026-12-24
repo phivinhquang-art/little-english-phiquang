@@ -754,3 +754,43 @@ body.lang-vi .tip { font-family: var(--font-vi); }
   #scenery .sc { display: none; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
 }
+
+/* ---------- 👷 Tiếng Anh kỹ sư (người lớn) ---------- */
+.pro-home .pro-tile { grid-column: 1 / -1; }
+.pro-tools { max-width: 880px; width: 100%; margin: 0 auto 14px; }
+.pro-modes { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 0 0 16px; }
+.pro-list, .pro-results { display: grid; gap: 12px; max-width: 880px; width: 100%; margin: 0 auto; }
+.pro-card { display: grid; gap: 6px; background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 14px 18px; border: 4px solid transparent; transition: border-color .2s; }
+.pro-card.on { border-color: var(--cd); }
+.pro-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.pro-en { font-size: 23px; color: #2B2350; }
+.pro-head .pron { font-size: 17px; }
+.pro-vi { font-family: var(--font-vi); font-size: 19px; color: #3B3B3B; }
+.pro-ex { font-size: 18px; color: #3D3570; font-style: italic; }
+.pro-exvi { display: block; font-family: var(--font-vi); font-style: normal; font-size: 16px; color: var(--muted); }
+.pro-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+
+/* Thẻ ghi nhớ */
+.pro-fcard { width: min(100%, 780px); min-height: min(50vh, 420px); justify-content: center; gap: 12px; padding: 24px 20px; }
+.pro-fen { font-size: clamp(28px, 5.5vw, 54px); font-weight: 800; color: #2B2350; line-height: 1.15; }
+.pro-fcard .pron { font-size: clamp(18px, 2.8vw, 26px); }
+.pro-fvi { font-family: var(--font-vi); font-size: clamp(22px, 3.6vw, 32px); font-weight: 700; color: var(--cd); }
+.pro-fcard .pro-ex { font-size: clamp(17px, 2.4vw, 22px); max-width: 640px; }
+.pro-reveal { margin-top: 6px; font-size: 19px; color: var(--muted); background: #F2EBDD; border-radius: 99px; padding: 8px 18px; }
+.pro-hint { margin: 0; text-align: center; font-size: 15px; color: var(--muted); }
+
+/* Trắc nghiệm */
+.pro-quiz { display: grid; gap: 14px; max-width: 780px; width: 100%; margin: 0 auto; }
+.pq-top { display: flex; justify-content: space-between; font-size: 20px; font-weight: 700; color: var(--muted); }
+.pq-ask { margin: 0; text-align: center; font-size: 18px; color: var(--muted); }
+.pq-vi { font-family: var(--font-vi); font-size: clamp(24px, 4.2vw, 34px); font-weight: 700; text-align: center; background: var(--card); border-radius: 22px; box-shadow: var(--shadow); padding: 22px 16px; }
+.pq-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.pq-opt { min-height: 76px; padding: 10px 14px; border-radius: 18px; background: var(--card); box-shadow: var(--shadow); border: 4px solid transparent; font-size: 20px; font-weight: 700; color: #2B2350; transition: transform .12s, border-color .2s; }
+.pq-opt.right { border-color: var(--good); background: #EFFFF3; }
+.pq-opt.wrong { border-color: #E5484D; background: #FFF0F0; }
+.pq-end { display: grid; justify-items: center; gap: 14px; padding: 28px 0; }
+.pq-score { font-size: 64px; font-weight: 800; color: var(--cd); }
+@media (max-width: 560px) {
+  .pq-opts { grid-template-columns: 1fr; }
+  .pro-en { font-size: 21px; }
+}
